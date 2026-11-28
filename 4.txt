@@ -4,3 +4,6 @@ https://github.com/edin45/better_integrated_blender_aces
 https://github.com/kernowkid/ocio
 https://github.com/so-rose/blender-color
 https://projects.blender.org/blender/blender.git
+https://github.com/ZURAVFX/ZURA-OCIO-Look
+https://github.com/NukeSource/HDR-Test-Blender-5.3-OCIO
+https://github.com/SlavaSexton/ComfyUI-OCIO

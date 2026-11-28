@@ -1,5 +1,6 @@
-https://github.com/BlenderCN-Org/blender-ocio-configs
-https://github.com/chrisbrejon/DAS-UBER-OCIO-Config
-https://github.com/irieger/blender-wide-gamut-ocio
-https://github.com/nick-shaw/ocio-configs
-https://github.com/sobotka/spectral-cycles-ocio-config
+https://github.com/bram0101/BSP-ACES-OCIO-Config
+https://github.com/chrisbrejon/SONY-VENICE-OCIO-Config
+https://github.com/edin45/better_integrated_blender_aces
+https://github.com/jedypod/ociogen
+https://github.com/KhronosGroup/glTF-3ds-Max-Plugin
+https://github.com/RolandVyens/AIO-OCIO

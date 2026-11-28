@@ -1,6 +1,7 @@
-https://github.com/ayoburgess/cgi_aces_ocio
-https://github.com/chrisbrejon/ARRI-K1S1-OCIO-Config
-https://github.com/hbalint-sys/ocio
-https://github.com/Maxon-Computer/Redshift-OCIO-Configs
-https://github.com/sobotka/nikonD5200ocio
-https://github.com/app/blender-3dluts-ocio
+https://codeberg.org/dylan-perry/acesdp3
+https://github.com/BlenderCN-Org/blender-ocio-configs
+https://github.com/chrisbrejon/OpenDRT-OCIO-Config
+https://github.com/jedypod/colortools
+https://github.com/kekefreedog/OCIO-configs
+https://github.com/Replayboys/rpb-ocio
+https://github.com/ZURAVFX/ZURA-OCIO-Look

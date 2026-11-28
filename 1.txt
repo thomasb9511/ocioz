@@ -1,5 +1,7 @@
-https://codeberg.org/dylan-perry/acesdp3
-https://github.com/BrianHanke/bhgc.ocio
+https://github.com/analogstudio/OpenColorIO-Config-ACES-releases
+https://github.com/chrisbrejon/ACES-1.3-OCIO-Config
 https://github.com/codercatclub/cc-studio-ocio
-https://github.com/jimmymzhu/Arri-LogC4-IDT
-https://github.com/RolandVyens/AIO-OCIO
+https://github.com/hqvfx/gaffer
+https://github.com/nick-shaw/ocio-configs
+https://github.com/SlavaSexton/ComfyUI-OCIO
+https://github.com/sobotka/SB2383-Configuration

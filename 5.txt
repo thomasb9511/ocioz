@@ -1,5 +1,7 @@
-https://github.com/Aspirata/Blender-ACES-Manager
-https://github.com/chrisbrejon/ACES-2.0-OCIO-Config
-https://github.com/Ginurx/Blender-ACES-Config
-https://github.com/MARUI-PlugIn/BlenderXR
-https://github.com/sobotka/natron-ocioconfig
+https://github.com/AcademySoftwareFoundation/OpenColorIO-Config-ACES
+https://github.com/chrisbrejon/DAS-UBER-OCIO-Config
+https://github.com/dr1pvfx/dr1p_ocio_configs
+https://github.com/Joegenco/PixelManager
+https://github.com/Rainbox-dev/Aces-Anim-OpenColorIO-Config
+https://github.com/throb/ocio-config
+https://projects.blender.org/blender/blender.git

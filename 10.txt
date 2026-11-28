@@ -1,5 +1,6 @@
-https://github.com/bram0101/BSP-ACES-OCIO-Config
-https://github.com/chrisbrejon/RED-IPP2-OCIO-Config
-https://github.com/jedypod/JP2499
-https://github.com/Polyrhythm/aces_ocio_ue4
-https://github.com/thezakman/ACES-blender-colour-management
+https://github.com/canada-ca/TBS-OCIO-ESP
+https://github.com/Ginurx/Blender-ACES-Config
+https://github.com/Maxon-Computer/Redshift-OCIO-Configs
+https://github.com/MrLixm/OCIO.Liam
+https://github.com/sharktacos/OpenColorIO-configs
+https://github.com/sobotka/natron-ocioconfig

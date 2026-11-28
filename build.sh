@@ -1,44 +1,12 @@
 #!/usr/bin/env bash
+# usage: build.sh [list.txt]   (default: repos.txt)
 set -euo pipefail
+source "$(dirname "$0")/lib.sh"
 
-ROOT="$(pwd)"
-OUTDIR="$ROOT/ocio_output"
-pip install opencolorio
-ociocpuinfo
-chmod +x ghq
-./ghq help
-mkdir -p "$OUTDIR"
-
-echo "== Cloning repositories =="
-while read -r repo; do
-  [ -z "$repo" ] && continue
-  name=$(basename "$repo" .git)
-
-  if [[ ! -d "$name" ]]; then
-    echo "Cloning $repo"
-    ./ghq get --no-recursive  "$repo"
-  fi
-done < repos.txt
-
+LIST="${1:-repos.txt}"
+setup_ocio
+echo "== Cloning repositories from $LIST =="
+clone_list "$LIST"
 echo
-echo "== Searching for .ocio files =="
-ls
-cd /home/runner/ghq/
-find . -type f -name "*.ocio" \
-  ! -path "./.git/*" \
-  ! -path "./ocio_output/*" \
-  | sort | while read -r ocio; do
-
-    # Normalize name
-    relpath="${ocio#./}"
-    safe_name=$(echo "$relpath" | sed 's|/|__|g' | sed 's|\.ocio$||')
-
-    echo "→ Processing $relpath"
-
-    ocioarchive "$safe_name" --iconfig "$ocio" \
-      && mv "$safe_name.ocioz" "$OUTDIR/" \
-      || echo "⚠️  Failed: $relpath"
-done
-
-echo
-echo "✔ Completed. Output in: $OUTDIR"
+echo "== Archiving .ocio files =="
+archive_all

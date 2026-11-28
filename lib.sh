@@ -5,7 +5,7 @@ CLONE_ROOT="${CLONE_ROOT:-$HOME/ghq}"      # same host/owner/repo layout ghq use
 OUTDIR="${OUTDIR:-$(pwd)/ocio_output}"
 JOBS="${JOBS:-$(nproc)}"
 # per-config safety net only (big LUT sets can take many minutes); 0 disables
-ARCHIVE_TIMEOUT="${ARCHIVE_TIMEOUT:-3600}"
+ARCHIVE_TIMEOUT="3600"
 export CLONE_ROOT OUTDIR
 export GIT_TERMINAL_PROMPT=0               # dead/private repo = fast failure, not a credential prompt
 

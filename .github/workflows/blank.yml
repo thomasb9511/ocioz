@@ -42,6 +42,8 @@ jobs:
       - name: Run build
         env:
           CHUNK: ${{ matrix.build_type }}
+          CLONE_TIMEOUT: 600
+          ARCHIVE_TIMEOUT: 3600
         run: |
           chmod +x build.sh gret.sh
           if [ '${{ matrix.build_type }}' == '12' ]; then

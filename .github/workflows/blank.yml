@@ -6,65 +6,100 @@ on:
   pull_request:
     branches: [ "main" ]
   workflow_dispatch:
+
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
+  lint:
+    # fails on duplicate repo URLs across the chunk lists (case/.git/slash-insensitive)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          dups=$(cat [0-9]*.txt | tr -d '\r' | grep -v '^[[:space:]]*$' \
+            | sed -E 's#^https?://(www\.)?##; s#\.git$##; s#/$##' \
+            | tr 'A-Z' 'a-z' | sort | uniq -d)
+          if [ -n "$dups" ]; then echo "::error::duplicate repos:"; echo "$dups"; exit 1; fi
+          echo "no duplicates ($(cat [0-9]*.txt | grep -c .) repos)"
+
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 360   # GitHub-hosted max; big LUT configs are slow
     strategy:
+      fail-fast: false   # one bad chunk shouldn't cancel the rest
       matrix:
         build_type: ['1', '2', '3', '4', '5', '6', '7', '8', '9', '10', '11', '12']
 
     steps:
       - uses: actions/checkout@v7
 
-      - name: Make script executable
-        run: |
-         if [ '${{ matrix.build_type }}' == '12' ]; then
-             chmod +x gret.sh
-           else
-             mv ${{ matrix.build_type }}.txt repos.txt
-             chmod +x build.sh
-             ls
-         fi
-
-
       - name: Run build
+        env:
+          CHUNK: ${{ matrix.build_type }}
         run: |
-          
+          chmod +x build.sh gret.sh
           if [ '${{ matrix.build_type }}' == '12' ]; then
-              bash gret.sh
-            else
-              bash build.sh
+            ./gret.sh
+          else
+            ./build.sh ${{ matrix.build_type }}.txt
           fi
-          
+
       - name: Generate checksum
         run: |
-          cd /home/runner/work/ocioz/ocioz/ocio_output
-          sha256sum *.ocioz > ${{ matrix.build_type }}.ocioz.sha256
+          cd "$GITHUB_WORKSPACE/ocio_output"
+          shopt -s nullglob
+          files=(*.ocioz)
+          echo "### chunk ${{ matrix.build_type }}: ${#files[@]} archives" >> "$GITHUB_STEP_SUMMARY"
+          if [ ${#files[@]} -eq 0 ]; then
+            echo "::warning::no .ocioz produced for chunk ${{ matrix.build_type }}"
+            exit 0
+          fi
+          sha256sum "${files[@]}" > ${{ matrix.build_type }}.ocioz.sha256
 
       - name: Upload artifacts
         uses: actions/upload-artifact@v7
         with:
           name: ocioz-${{ matrix.build_type }}
           path: |
-            /home/runner/work/ocioz/ocioz/ocio_output/*.ocioz
-            /home/runner/work/ocioz/ocioz/ocio_output/*.ocioz.sha256
+            ocio_output/*.ocioz
+            ocio_output/*.ocioz.sha256
+            ocio_output/*.manifest.tsv
+          if-no-files-found: ignore
+          compression-level: 0   # .ocioz is already a zip
 
   release:
     needs: build
+    # run even if a chunk failed, but never on PRs or cancelled runs
+    if: ${{ !cancelled() && github.event_name != 'pull_request' }}
     runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
     steps:
       - name: Download artifacts
         uses: actions/download-artifact@v8
         with:
           path: artifacts
-          
-      - name: Generate checksum
+
+      - name: Combine checksums
         run: |
-          cd artifacts
-          cat **/*.ocioz.sha256 > ocioz.sha256
-          rm **/*.ocioz.sha256
+          find artifacts -name '*.ocioz.sha256' -exec cat {} + > ocioz.sha256
+          find artifacts -name '*.ocioz.sha256' -delete
+          mv ocioz.sha256 artifacts/
+          { printf 'archive\trepo\tcommit\tconfig_path\n'
+            find artifacts -name '*.manifest.tsv' | sort -V | xargs -r cat; } > manifest.tsv
+          find artifacts -name '*.manifest.tsv' -delete
+          mv manifest.tsv artifacts/
+          n=$(find artifacts -name '*.ocioz' | wc -l)
+          echo "$n archives"
+          [ "$n" -gt 900 ] && echo "::warning::$n assets; GitHub releases cap at 1000"
+          exit 0
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
